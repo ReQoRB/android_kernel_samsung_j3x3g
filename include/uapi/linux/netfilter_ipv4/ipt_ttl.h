@@ -1,5 +1,9 @@
-#ifndef _UAPI_FIX_LINUX_NETFILTER_IPV4_IPT_TTL_H
-#define _UAPI_FIX_LINUX_NETFILTER_IPV4_IPT_TTL_H
+#ifndef _IPT_TTL_H
+#define _IPT_TTL_H
 #include <linux/types.h>
-#include <linux/netfilter_ipv4/ipt_TTL.h>
-#endif /* _UAPI_FIX_LINUX_NETFILTER_IPV4_IPT_TTL_H */
+enum { IPT_TTL_EQ = 0, IPT_TTL_NE, IPT_TTL_LT, IPT_TTL_GT };
+struct ipt_ttl_info { __u8 mode; __u8 ttl; };
+enum { IPT_TTL_SET = 0, IPT_TTL_INC, IPT_TTL_DEC };
+#define IPT_TTL_MAXMODE	IPT_TTL_DEC
+struct ipt_TTL_info { __u8 mode; __u8 ttl; };
+#endif

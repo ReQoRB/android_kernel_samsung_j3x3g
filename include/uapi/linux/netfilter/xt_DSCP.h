@@ -1,5 +1,4 @@
-#ifndef _UAPI_FIX_LINUX_NETFILTER_XT_DSCP_H
-#define _UAPI_FIX_LINUX_NETFILTER_XT_DSCP_H
-#include <linux/types.h>
+#ifndef _XT_DSCP_H_target
+#define _XT_DSCP_H_target
 #include <linux/netfilter/xt_dscp.h>
-#endif /* _UAPI_FIX_LINUX_NETFILTER_XT_DSCP_H */
+#endif /* _XT_DSCP_H_target */

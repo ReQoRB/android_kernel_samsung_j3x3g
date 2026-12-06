@@ -1,5 +1,9 @@
-#ifndef _UAPI_FIX_LINUX_NETFILTER_IPV6_IP6T_HL_H
-#define _UAPI_FIX_LINUX_NETFILTER_IPV6_IP6T_HL_H
+#ifndef _IP6T_HL_H
+#define _IP6T_HL_H
 #include <linux/types.h>
-#include <linux/netfilter_ipv6/ip6t_HL.h>
-#endif /* _UAPI_FIX_LINUX_NETFILTER_IPV6_IP6T_HL_H */
+enum { IP6T_HL_EQ = 0, IP6T_HL_NE, IP6T_HL_LT, IP6T_HL_GT };
+struct ip6t_hl_info { __u8 mode; __u8 hop_limit; };
+enum { IP6T_HL_SET = 0, IP6T_HL_INC, IP6T_HL_DEC };
+#define IP6T_HL_MAXMODE	IP6T_HL_DEC
+struct ip6t_HL_info { __u8 mode; __u8 hop_limit; };
+#endif
