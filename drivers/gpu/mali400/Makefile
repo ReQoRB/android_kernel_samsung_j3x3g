@@ -1,6 +1,6 @@
-# Auto-fix: ensure TARGET_PLATFORM is set for out-of-tree Android kernel builds
+# Auto-fix: ensure TARGET_PLATFORM is valid for out-of-tree kernel builds
 ifeq ($(TARGET_PLATFORM),)
-TARGET_PLATFORM := sc8830
+TARGET_PLATFORM := sc8830g
 export TARGET_PLATFORM
 endif
 
