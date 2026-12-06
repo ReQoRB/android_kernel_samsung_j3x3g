@@ -57,7 +57,6 @@ mali-y := \
 	linux/mali_osk_wait_queue.o \
 	linux/mali_osk_wq.o \
 	linux/mali_pmu_power_up_down.o \
-	linux/mali_profiling_internal.o \
 	linux/mali_sync.o \
 	linux/mali_ukk_core.o \
 	linux/mali_ukk_gp.o \
@@ -75,3 +74,4 @@ ccflags-y += -I$(srctree)/drivers/staging/android -I$(srctree)/drivers/staging/a
 
 # Auto-fix: Mali macro definitions
 ccflags-y += -DCONFIG_MALI400=1 -DCONFIG_MALI450=1 -DMALI_FAKE_PLATFORM_DEVICE=1 -DCONFIG_MALI400_PROFILING=1 -DCONFIG_MALI400_HEATMAPS_ENABLED -DCONFIG_MALI_DMA_BUF_MAP_ON_ATTACH -DCONFIG_MALI_SHARED_INTERRUPTS -DCONFIG_MALI_DVFS -DCONFIG_MALI_PMU_PARALLEL_POWER_UP -DCONFIG_MALI_DT -DCONFIG_MALI_QUIET -DPROFILING_SKIP_PP_JOBS=1 -DPROFILING_SKIP_GP_JOBS=1 -DMALI_OS_MEMORY_KERNEL_BUFFER_SIZE_IN_MB=16 -DMALI_ENABLE_CPU_CYCLES=0
+ccflags-y += -I$(srctree)/drivers/gpu/mali400/timestamp-default
