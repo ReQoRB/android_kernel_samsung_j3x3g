@@ -69,3 +69,6 @@ mali-y := \
 	linux/mali_ukk_vsync.o \
 	platform/sc8830/mali_platform.o \
 	__malidrv_build_info.o
+
+# Auto-fix: sync and extra Mali flags
+ccflags-y += -I$(srctree)/drivers/staging/android -I$(srctree)/drivers/staging/android/trace -I$(srctree)/drivers/staging/android/uapi -I$(srctree)/drivers/staging/tidspbridge/include/dspbridge -I$(srctree)/include/linux -DCONFIG_MALI400=1 -DCONFIG_MALI450=1 -DMALI_FAKE_PLATFORM_DEVICE=1 -DCONFIG_MALI400_HEATMAPS_ENABLED -DCONFIG_MALI_DMA_BUF_MAP_ON_ATTACH -DCONFIG_MALI_SHARED_INTERRUPTS -DCONFIG_MALI_DVFS -DCONFIG_MALI_PMU_PARALLEL_POWER_UP -DCONFIG_MALI_DT -DCONFIG_MALI_QUIET -DSVN_REV_STRING=\"\"
