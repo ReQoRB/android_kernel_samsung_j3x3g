@@ -1,3 +1,6 @@
+ifneq ($(KERNELRELEASE),)
+include $(srctree)/drivers/gpu/mali400/Kbuild
+else
 # Auto-fix: resolve MALI_CONFIGURATION, MALI_PLATFORM and KDIR for O= kernel builds
 -include $(srctree)/drivers/gpu/mali400/MALI_CONFIGURATION
 TARGET_PLATFORM ?= sc8830
@@ -191,3 +194,5 @@ kernelrelease:
 	$(MAKE) ARCH=$(ARCH) -C $(KDIR) kernelrelease
 
 export CONFIG KBUILD_EXTRA_SYMBOLS
+
+endif
