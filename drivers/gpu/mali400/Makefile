@@ -1,3 +1,9 @@
+# Auto-fix: ensure TARGET_PLATFORM is set for out-of-tree Android kernel builds
+ifeq ($(TARGET_PLATFORM),)
+TARGET_PLATFORM := sc8830
+export TARGET_PLATFORM
+endif
+
 #
 # Copyright (C) 2010-2014 ARM Limited. All rights reserved.
 # 
