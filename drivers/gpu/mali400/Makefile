@@ -1,8 +1,11 @@
-# Auto-fix: ensure TARGET_PLATFORM is valid for out-of-tree kernel builds
-ifeq ($(TARGET_PLATFORM),)
-TARGET_PLATFORM := sc8830g
-export TARGET_PLATFORM
+# Auto-fix: resolve MALI_CONFIGURATION, MALI_PLATFORM and KDIR for O= kernel builds
+-include $(srctree)/drivers/gpu/mali400/MALI_CONFIGURATION
+TARGET_PLATFORM ?= sc8830
+MALI_PLATFORM ?= sc8830
+ifneq ($(objtree),)
+KDIR := $(abspath $(objtree))
 endif
+export TARGET_PLATFORM MALI_PLATFORM KDIR
 
 #
 # Copyright (C) 2010-2014 ARM Limited. All rights reserved.
@@ -56,7 +59,7 @@ $(warning "You have specified the CPU variable which is no longer in used. Use T
 endif
 
 # Include the mapping between TARGET_PLATFORM and KDIR + MALI_PLATFORM
--include MALI_CONFIGURATION
+-include $(srctree)/drivers/gpu/mali400/MALI_CONFIGURATION
 export KDIR ?= $(KDIR-$(TARGET_PLATFORM))
 export MALI_PLATFORM ?= $(MALI_PLATFORM-$(TARGET_PLATFORM))
 
