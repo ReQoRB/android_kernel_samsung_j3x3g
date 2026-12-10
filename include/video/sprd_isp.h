@@ -544,7 +544,8 @@ enum isp_block {
 //	ISP_BLOCK_WDR,
 	ISP_BLOCK_RGB2Y,
 	ISP_BLOCK_UV_PREFILTER,
-	ISP_BLOCK_YUV_NLM
+	ISP_BLOCK_YUV_NLM,
+	ISP_BLOCK_BUFQUEUE
 
 };
 
@@ -787,6 +788,7 @@ enum isp_binging4awb_property {
 	ISP_PRO_BINNING4AWB_STATISTICS_BUF,
 	ISP_PRO_BINNING4AWB_TRANSADDR,
 	ISP_PRO_BINNING4AWB_ENDIAN,
+	ISP_PRO_BINNING4AWB_INITBUF,
 };
 
 enum isp_pre_glb_gain_property {
@@ -1662,6 +1664,7 @@ enum isp_anti_flicker_property {
 	ISP_PRO_ANTI_FLICKER_BLOCK,
 	ISP_PRO_ANTI_FLICKER_STATISTIC,
 	ISP_PRO_ANTI_FLICKER_BYPASS,
+	ISP_PRO_ANTI_FLICKER_TRANSADDR,
 };
 
 enum isp_yiq_afm_property {
@@ -2912,5 +2915,33 @@ struct isp_dev_pingpang_frgb_gamc_info_v1 {
 #define ISP_IO_INT           _IOW(ISP_IO_MAGIC, 6, uint32_t)
 #define ISP_IO_CFG_PARAM     _IOWR(ISP_IO_MAGIC, 7, struct isp_io_param)
 #define ISP_REG_READ	_IOR(ISP_IO_MAGIC, 8, struct isp_reg_bits)
+
+
+enum isp_bufqueue_property {
+	ISP_PRO_BUFQUEUE_INIT,
+	ISP_PRO_BUFQUEUE_ENQUEUE_BUF,
+	ISP_PRO_BUFQUEUE_DEQUEUE_BUF,
+};
+
+
+enum isp_buf_node_type {
+	ISP_NODE_TYPE_AE_RESERVED = 0,
+	ISP_NODE_TYPE_RAWAEM,
+	ISP_NODE_TYPE_BINNING4AWB,
+	ISP_NODE_TYPE_MAX,
+};
+
+struct isp_buf_node {
+	uint32_t type;
+	unsigned long phy_addr;
+	unsigned long vir_addr;
+	uint32_t kaddr[2];
+	uint32_t buf_size;
+	uint32_t size;
+	uint32_t index;
+	int32_t fd;
+	unsigned long k_addr;
+	unsigned long u_addr;
+};
 
 #endif
