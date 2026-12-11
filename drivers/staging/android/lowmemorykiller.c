@@ -420,7 +420,7 @@ static int lowmem_shrink(struct shrinker *s, struct shrink_control *sc)
 			task_unlock(p);
 			continue;
 		}
-#ifdef CONFIG_ZRAM  && !defined(CONFIG_RUNTIME_COMPCACHE)
+#if defined(CONFIG_ZRAM) && !defined(CONFIG_RUNTIME_COMPCACHE)
 		tasksize = get_mm_rss(p->mm) + get_mm_counter(p->mm, MM_SWAPENTS);
 #else
 		tasksize = get_mm_rss(p->mm);

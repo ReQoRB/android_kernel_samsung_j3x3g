@@ -105,9 +105,8 @@ void _mali_osk_notification_queue_term(_mali_osk_notification_queue_t *queue)
 }
 void _mali_osk_notification_queue_send(_mali_osk_notification_queue_t *queue, _mali_osk_notification_t *object)
 {
-#if defined(MALI_UPPER_HALF_SCHEDULING)
+	/* REQO v51: always IRQ-safe to prevent CPU0 self-deadlock on notification queue */
 	unsigned long irq_flags;
-#endif
 
 	_mali_osk_notification_wrapper_t *notification;
 	MALI_DEBUG_ASSERT_POINTER(queue);
@@ -115,19 +114,11 @@ void _mali_osk_notification_queue_send(_mali_osk_notification_queue_t *queue, _m
 
 	notification = container_of(object, _mali_osk_notification_wrapper_t, data);
 
-#if defined(MALI_UPPER_HALF_SCHEDULING)
 	spin_lock_irqsave(&queue->mutex, irq_flags);
-#else
-	spin_lock(&queue->mutex);
-#endif
 
 	list_add_tail(&notification->list, &queue->head);
 
-#if defined(MALI_UPPER_HALF_SCHEDULING)
 	spin_unlock_irqrestore(&queue->mutex, irq_flags);
-#else
-	spin_unlock(&queue->mutex);
-#endif
 
 	/* and wake up one possible exclusive waiter */
 	wake_up(&queue->receive_queue);
@@ -135,18 +126,13 @@ void _mali_osk_notification_queue_send(_mali_osk_notification_queue_t *queue, _m
 
 _mali_osk_errcode_t _mali_osk_notification_queue_dequeue(_mali_osk_notification_queue_t *queue, _mali_osk_notification_t **result)
 {
-#if defined(MALI_UPPER_HALF_SCHEDULING)
+	/* REQO v51: always IRQ-safe to prevent CPU0 self-deadlock on notification queue */
 	unsigned long irq_flags;
-#endif
 
 	_mali_osk_errcode_t ret = _MALI_OSK_ERR_ITEM_NOT_FOUND;
 	_mali_osk_notification_wrapper_t *wrapper_object;
 
-#if defined(MALI_UPPER_HALF_SCHEDULING)
 	spin_lock_irqsave(&queue->mutex, irq_flags);
-#else
-	spin_lock(&queue->mutex);
-#endif
 
 	if (!list_empty(&queue->head)) {
 		wrapper_object = list_entry(queue->head.next, _mali_osk_notification_wrapper_t, list);
@@ -155,11 +141,7 @@ _mali_osk_errcode_t _mali_osk_notification_queue_dequeue(_mali_osk_notification_
 		ret = _MALI_OSK_ERR_OK;
 	}
 
-#if defined(MALI_UPPER_HALF_SCHEDULING)
 	spin_unlock_irqrestore(&queue->mutex, irq_flags);
-#else
-	spin_unlock(&queue->mutex);
-#endif
 
 	return ret;
 }

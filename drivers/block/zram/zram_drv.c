@@ -28,6 +28,7 @@
 #include <linux/device.h>
 #include <linux/genhd.h>
 #include <linux/highmem.h>
+#include <linux/mm.h>
 #include <linux/slab.h>
 #include <linux/string.h>
 #include <linux/vmalloc.h>
@@ -768,7 +769,7 @@ static void zram_reset_device(struct zram *zram)
 	/* Reset stats */
 	memset(&zram->stats, 0, sizeof(zram->stats));
 	zram->disksize = 0;
-	zram->max_comp_streams = 1;
+	zram->max_comp_streams = 4;
 	set_capacity(zram->disk, 0);
 
 	up_write(&zram->init_lock);
@@ -1172,7 +1173,7 @@ static int create_device(struct zram *zram, int device_id)
 	}
 	strlcpy(zram->compressor, default_compressor, sizeof(zram->compressor));
 	zram->meta = NULL;
-	zram->max_comp_streams = 1;
+	zram->max_comp_streams = 4;
 	return 0;
 
 out_free_disk:
@@ -1251,6 +1252,20 @@ static void __exit zram_exit(void)
 {
 	destroy_devices(num_devices);
 }
+
+/* REQO v52: expose compressed ZRAM free percentage for SPRD lowmemorykiller */
+ssize_t zram_mem_free_percent(void)
+{
+	unsigned long max_zram_pages = (totalram_pages * 35UL) / 100UL;
+	unsigned long used_pages = (unsigned long)zram_compressed_size;
+
+	if (!max_zram_pages)
+		return 100;
+	if (used_pages >= max_zram_pages)
+		return 0;
+	return (ssize_t)(((max_zram_pages - used_pages) * 100UL) / max_zram_pages);
+}
+EXPORT_SYMBOL(zram_mem_free_percent);
 
 module_init(zram_init);
 module_exit(zram_exit);
